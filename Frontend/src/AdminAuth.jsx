@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "./config";
 import "./Auth.css";
 
 export default function AdminAuth({ setIsLoggedIn, setUserType }) {
@@ -27,7 +28,7 @@ export default function AdminAuth({ setIsLoggedIn, setUserType }) {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/auth/admin/login",
+        `${API_URL}/auth/admin/login`,
         formData,
         {
           withCredentials: true,

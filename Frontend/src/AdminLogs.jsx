@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+import { API_URL } from "./config";
 import "./AdminLogs.css";
 
 export default function AdminLogs({ onLogout }) {
@@ -12,7 +13,7 @@ export default function AdminLogs({ onLogout }) {
     try {
       setLoading(true);
       console.log("Fetching all logs with credentials...");
-      const response = await axios.get("http://localhost:5000/api/alllogs", {
+      const response = await axios.get(`${API_URL}/api/alllogs`, {
         withCredentials: true,
       });
       console.log("Response received:", response.data);

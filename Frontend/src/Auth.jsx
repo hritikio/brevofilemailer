@@ -1,7 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "./config";
 import "./Auth.css";
 
 export default function Auth({ setIsLoggedIn, setUserType }) {
@@ -35,7 +34,7 @@ export default function Auth({ setIsLoggedIn, setUserType }) {
         : { email: formData.email, pass: formData.pass };
 
       const response = await axios.post(
-        `${API_URL}${endpoint}`,
+        `https://brevofilemailer.onrender.com${endpoint}`,
         payload,
         {
           withCredentials: true,

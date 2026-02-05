@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import axios from "axios";
-import { API_URL } from "./config";
 import LogsDB from "./logs.jsx";
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import AllLogs from "./alllog.jsx";
@@ -40,7 +39,7 @@ function App() {
 
   const fetchLogs = async () => {
     try {
-      const response = await axios.get(`${API_URL}/api/5logs`, {
+      const response = await axios.get("https://brevofilemailer.onrender.com/api/5logs", {
         withCredentials: true,
       });
       setLogs(response.data.mapped_log);
@@ -71,7 +70,7 @@ function App() {
 
     try {
       const response = await axios.post(
-        `${API_URL}/api/send`,
+        "https://brevofilemailer.onrender.com/api/send",
         formData,
         {
           withCredentials: true,

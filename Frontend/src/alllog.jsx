@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { API_URL } from "./config";
 import "./AllLogs.css";
 
 export default function AllLogs({ onLogout }) {
@@ -12,7 +11,7 @@ export default function AllLogs({ onLogout }) {
   const fetchAllLogs = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`${API_URL}/api/alllogs`, {
+      const response = await axios.get("https://brevofilemailer.onrender.com/api/alllogs", {
         withCredentials: true,
       });
       setAllLogs(response.data.mappedAllLogs || []);
